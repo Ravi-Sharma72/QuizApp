@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Essential for flawless responsive padding/widths */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* Centers layout horizontally */
+    align-items: center;     /* Centers layout vertically */
+    padding: 20px;
+}
+
+.app {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.5s ease-out; /* Entry animation for the app card */
+}
+
+.app h1 {
+    font-size: 28px;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.quiz {
+    display: flex;
+    flex-direction: column;
+}
+
+#ans-btn {
+    margin-bottom: 20px;
+}
+
+.btn {
+    color: #333;
+    background: #fff;
+    width: 100%;
+    text-align: left;
+    border: 1px solid #333;
+    margin: 10px 0;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Fixed speed timing syntax */
+}
+
+/* Hover state for unanswered choices */
+.btn:hover:not([disabled]) {
+    color: white;
+    background: #111;
+    transform: translateY(-2px); /* Slight bounce up effect */
+}
+
+/* CSS classes for status updates via JS */
+.btn.correct {
+    background: #28a745 !important;
+    color: white !important;
+    border-color: #28a745;
+}
+
+.btn.incorrect {
+    background: #dc3545 !important;
+    color: white !important;
+    border-color: #dc3545;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+}
+
+#next-btn {
+    color: white;
+    background: #006400;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 30px;
+    margin-top: 15px;
+    align-self: flex-end; /* Keeps button cleanly pinned to bottom right */
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: none; /* Controlled via JS toggles */
+}
+
+#next-btn:hover {
+    background: #004d00;
+}
+
+#next-btn:active {
+    transform: scale(0.98);
+}
+
+/* Dynamic Animation Timings */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
